@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#0b0b12">
+<title>Year Game</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="stylesheet" href="style.css">
+<script src="vendor/jsQR.js" defer></script>
+<script src="app.js" defer></script>
+</head>
+<body>
+<div id="app">
+
+  <!-- HOME -->
+  <section id="screen-home" class="screen active">
+    <div class="rings big" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+    <h1 class="logo">Year Game</h1>
+    <p class="sub">Scan a card. Hear a song. Guess the year.</p>
+    <div class="stack">
+      <button class="btn primary" id="btn-new">New game</button>
+      <button class="btn" id="btn-continue" hidden>Continue game</button>
+      <button class="btn ghost" id="btn-settings">Settings &amp; songs</button>
+    </div>
+    <p class="status" id="home-status"></p>
+  </section>
+
+  <!-- SCAN -->
+  <section id="screen-scan" class="screen">
+    <header class="bar">
+      <button class="icon" data-go="home" aria-label="Home">&#8962;</button>
+      <span id="scan-count" class="pill"></span>
+      <button class="icon" data-go="settings" aria-label="Settings">&#9881;</button>
+    </header>
+    <div class="cam">
+      <video id="video" playsinline muted></video>
+      <canvas id="canvas" hidden></canvas>
+      <div class="frame"></div>
+      <p class="cam-msg" id="cam-msg">Point the camera at a card's QR code</p>
+    </div>
+    <form id="manual" class="manual">
+      <input id="manual-num" inputmode="numeric" pattern="[0-9]*" placeholder="or type card #" autocomplete="off">
+      <button class="btn small" type="submit">Go</button>
+    </form>
+  </section>
+
+  <!-- PLAY -->
+  <section id="screen-play" class="screen">
+    <header class="bar">
+      <button class="icon" data-go="home" aria-label="Home">&#8962;</button>
+      <span id="play-card" class="pill"></span>
+      <span class="icon spacer"></span>
+    </header>
+    <div class="disc-wrap">
+      <div class="rings spin" id="disc"><i></i><i></i><i></i><i></i><i></i><b>?</b></div>
+    </div>
+    <p class="play-msg" id="play-msg">Finding a song…</p>
+    <div class="progress"><div id="prog"></div></div>
+    <div class="stack">
+      <button class="btn primary" id="btn-reveal" disabled>Reveal</button>
+      <div class="row">
+        <button class="btn" id="btn-replay" disabled>Replay</button>
+        <button class="btn" id="btn-more" disabled>+10 sec</button>
+      </div>
+      <button class="btn ghost small" id="btn-tap-play" hidden>Tap to play</button>
+      <button class="btn ghost small" id="btn-skip" hidden>Can't play — try another song</button>
+    </div>
+  </section>
+
+  <!-- REVEAL -->
+  <section id="screen-reveal" class="screen">
+    <header class="bar">
+      <button class="icon" data-go="home" aria-label="Home">&#8962;</button>
+      <span id="rev-card" class="pill"></span>
+      <span class="icon spacer"></span>
+    </header>
+    <div class="reveal">
+      <div class="year" id="rev-year"></div>
+      <img id="rev-art" alt="" hidden>
+      <div class="rev-title" id="rev-title"></div>
+      <div class="rev-artist" id="rev-artist"></div>
+    </div>
+    <div class="stack">
+      <button class="btn primary" id="btn-next">Scan next card</button>
+      <button class="btn" id="btn-replay2">Play again</button>
+      <details class="fix">
+        <summary>Problem with this song?</summary>
+        <button class="btn small danger" id="btn-flag">Block it — explicit or bad</button>
+        <div class="row">
+          <input id="fix-year" inputmode="numeric" placeholder="Correct year">
+          <button class="btn small" id="btn-fix-year">Save year</button>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <!-- MISSING CARD -->
+  <section id="screen-missing" class="screen">
+    <header class="bar">
+      <button class="icon" data-go="home" aria-label="Home">&#8962;</button>
+      <span class="pill">Card missing</span>
+      <span class="icon spacer"></span>
+    </header>
+    <div class="missing">
+      <div class="big-warn">Card missing — add card</div>
+      <p id="missing-detail"></p>
+      <div class="row">
+        <input id="missing-year" inputmode="numeric" placeholder="Year on card">
+        <button class="btn small" id="btn-add-card">Add card</button>
+      </div>
+      <button class="btn" data-go="scan">Back to scanning</button>
+    </div>
+  </section>
+
+  <!-- SETTINGS -->
+  <section id="screen-settings" class="screen scroll">
+    <header class="bar">
+      <button class="icon" data-go="back" aria-label="Back">&#8592;</button>
+      <span class="pill">Settings &amp; songs</span>
+      <span class="icon spacer"></span>
+    </header>
+
+    <div class="card">
+      <h2>Song mix</h2>
+      <p class="hint">How often each source is picked. Weights are relative, so they don't have to add up to 100.</p>
+      <div id="mix"></div>
+    </div>
+
+    <div class="card">
+      <h2>Playback</h2>
+      <label class="field">Clip length (seconds)
+        <span class="row"><input id="clip-min" type="number" min="3" max="120"> <span>to</span> <input id="clip-max" type="number" min="3" max="180"></span>
+      </label>
+      <label class="field">Start point
+        <select id="start-mode">
+          <option value="beginning">From the beginning</option>
+          <option value="intro">Skip the intro (~20 s in)</option>
+          <option value="random">Random point in the song</option>
+        </select>
+      </label>
+    </div>
+
+    <div class="card">
+      <h2>No repeats</h2>
+      <label class="radio"><input type="radio" name="repeat" value="game"> Reset each new game</label>
+      <label class="radio"><input type="radio" name="repeat" value="forever"> Remember across games until songs run out</label>
+      <button class="btn small" id="btn-reset-history">Reset played-song history</button>
+      <p class="hint" id="history-info"></p>
+    </div>
+
+    <div class="card">
+      <h2>Genre filter</h2>
+      <p class="hint">Leave everything unchecked to allow all genres. Explicit songs are always skipped.</p>
+      <div id="genres" class="chips"></div>
+    </div>
+
+    <div class="card">
+      <h2>Friends' playlists</h2>
+      <p class="hint">Paste an Apple Music playlist link (Share → Copy Link). Each song's original release year is looked up.</p>
+      <div id="pl-list"></div>
+      <input id="pl-name" placeholder="Name (e.g. Sarah's road trip)">
+      <input id="pl-url" placeholder="https://music.apple.com/…/playlist/…">
+      <button class="btn small" id="btn-add-pl">Add playlist</button>
+    </div>
+
+    <div class="card">
+      <h2>Genre packs</h2>
+      <p class="hint">A pack is a named group of playlists, e.g. "Country" made from Apple's '70s/'80s/'90s Country Essentials. Turn packs on or off per game.</p>
+      <div id="pack-list"></div>
+      <input id="pack-name" placeholder="Pack name (e.g. Country)">
+      <textarea id="pack-urls" rows="3" placeholder="One Apple Music playlist link per line"></textarea>
+      <button class="btn small" id="btn-add-pack">Add pack</button>
+    </div>
+
+    <div class="card">
+      <h2>Apple Music</h2>
+      <p class="hint" id="am-status"></p>
+      <textarea id="token" rows="3" placeholder="Paste developer token (from token.html)"></textarea>
+      <div class="row">
+        <button class="btn small" id="btn-save-token">Save token</button>
+        <button class="btn small" id="btn-signin">Sign in to Apple Music</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Cards</h2>
+      <p class="hint" id="cards-info"></p>
+      <div id="custom-cards"></div>
+    </div>
+
+    <div class="card">
+      <h2>Blocked songs</h2>
+      <div id="blocked"></div>
+    </div>
+
+    <div class="card">
+      <h2>Backup</h2>
+      <p class="hint">Saves your playlists, packs, settings, blocked songs and history to a file.</p>
+      <div class="row">
+        <button class="btn small" id="btn-export">Export</button>
+        <label class="btn small">Import<input type="file" id="import-file" accept="application/json" hidden></label>
+      </div>
+    </div>
+  </section>
+
+  <div id="toast" class="toast" hidden></div>
+</div>
+</body>
+</html>

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Year Game — make Apple Music token</title>
+<link rel="stylesheet" href="style.css">
+<style>.screen{display:flex}.out{word-break:break-all;font-family:ui-monospace,Menlo,monospace;font-size:12px}</style>
+</head>
+<body>
+<div id="app"><section class="screen scroll">
+  <h1 style="font-size:26px">Make your Apple Music token</h1>
+  <div class="card">
+    <p class="hint">Everything happens on this device. Your private key (.p8) is never uploaded or sent anywhere.</p>
+    <label class="field">Team ID<input id="team" placeholder="10 characters, from Membership"></label>
+    <label class="field">Key ID<input id="kid" placeholder="10 characters, from the key's page"></label>
+    <label class="field">Private key file (.p8)<input id="p8" type="file" accept=".p8,text/plain"></label>
+    <label class="field">Web address the game runs on<input id="origin" placeholder="https://yourname.github.io"></label>
+    <label class="field">Valid for (days, max 180)<input id="days" type="number" value="180" min="1" max="180"></label>
+    <button class="btn primary" id="make">Make token</button>
+  </div>
+  <div class="card" id="result" hidden>
+    <h2>Your token</h2>
+    <p class="hint">Copy it, open the game → Settings → Apple Music → paste → Save token. Then make a new one before it expires (the game warns you).</p>
+    <div class="out" id="tok"></div>
+    <button class="btn small" id="copy">Copy token</button>
+  </div>
+  <p class="hint" id="err" style="color:#ff7aa3"></p>
+</section></div>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+$('origin').value = location.origin.startsWith('http') ? location.origin : '';
+const b64url = buf => btoa(String.fromCharCode(...new Uint8Array(buf))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+const b64urlStr = s => b64url(new TextEncoder().encode(s));
+$('make').onclick = async () => {
+  $('err').textContent = '';
+  try {
+    const team = $('team').value.trim(), kid = $('kid').value.trim(), f = $('p8').files[0];
+    if (team.length !== 10 || kid.length !== 10) throw new Error('Team ID and Key ID are each 10 characters.');
+    if (!f) throw new Error('Choose your .p8 key file.');
+    const pem = await f.text();
+    const der = Uint8Array.from(atob(pem.replace(/-----[^-]+-----/g, '').replace(/\s+/g, '')), c => c.charCodeAt(0));
+    const key = await crypto.subtle.importKey('pkcs8', der, { name: 'ECDSA', namedCurve: 'P-256' }, false, ['sign']);
+    const now = Math.floor(Date.now() / 1000);
+    const days = Math.min(180, Math.max(1, +$('days').value || 180));
+    const claims = { iss: team, iat: now, exp: now + days * 86400 };
+    const origin = $('origin').value.trim().replace(/\/+$/, '');
+    if (origin) claims.origin = [origin];
+    const head = b64urlStr(JSON.stringify({ alg: 'ES256', kid, typ: 'JWT' }));
+    const body = b64urlStr(JSON.stringify(claims));
+    const sig = await crypto.subtle.sign({ name: 'ECDSA', hash: 'SHA-256' }, key, new TextEncoder().encode(head + '.' + body));
+    const tok = head + '.' + body + '.' + b64url(sig);
+    $('tok').textContent = tok; $('result').hidden = false;
+    $('copy').onclick = () => navigator.clipboard.writeText(tok).then(() => $('copy').textContent = 'Copied');
+  } catch (e) { $('err').textContent = e.message || String(e); }
+};
+</script>
+</body>
+</html>
