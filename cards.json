@@ -1,0 +1,1489 @@
+{
+"deck": "aaaa0023",
+"edition": "us",
+"cards": {
+"1": {
+"year": 1976,
+"artist": "Chicago",
+"title": "If You Leave Me Now"
+},
+"2": {
+"year": 1987,
+"artist": "Guns N' Roses",
+"title": "Sweet Child O' Mine"
+},
+"3": {
+"year": 1981,
+"artist": "The Human League",
+"title": "Don't You Want Me"
+},
+"4": {
+"year": 1960,
+"artist": "Sam Cooke",
+"title": "(What A) Wonderful World"
+},
+"5": {
+"year": 2017,
+"artist": "Avicii (feat. Sandro Cavazza)",
+"title": "Without You"
+},
+"6": {
+"year": 2015,
+"artist": "Lukas Graham",
+"title": "7 Years"
+},
+"7": {
+"year": 2003,
+"artist": "Outkast",
+"title": "Hey Ya!"
+},
+"8": {
+"year": 1991,
+"artist": "Guns N' Roses",
+"title": "November Rain"
+},
+"9": {
+"year": 1992,
+"artist": "Ace Of Base",
+"title": "All That She Wants"
+},
+"10": {
+"year": 1976,
+"artist": "The Trammps",
+"title": "Disco Inferno"
+},
+"11": {
+"year": 1970,
+"artist": "Stevie Wonder",
+"title": "Signed, Sealed, Delivered (I'm Yours)"
+},
+"12": {
+"year": 1989,
+"artist": "UB40",
+"title": "Kingston Town"
+},
+"13": {
+"year": 1985,
+"artist": "The Waterboys",
+"title": "The Whole Of The Moon"
+},
+"14": {
+"year": 1985,
+"artist": "Dire Straits",
+"title": "Walk Of Life"
+},
+"15": {
+"year": 1993,
+"artist": "Haddaway",
+"title": "What Is Love"
+},
+"16": {
+"year": 2006,
+"artist": "Corinne Bailey Rae",
+"title": "Put Your Records On"
+},
+"17": {
+"year": 1983
+},
+"18": {
+"year": 1989
+},
+"19": {
+"year": 2019,
+"artist": "Billie Eilish",
+"title": "Bad Guy"
+},
+"20": {
+"year": 1960
+},
+"21": {
+"year": 2018,
+"artist": "Morgan Wallen",
+"title": "Whiskey Glasses"
+},
+"22": {
+"year": 2015,
+"artist": "Post Malone",
+"title": "White Iverson"
+},
+"23": {
+"missing": true
+},
+"24": {
+"year": 2013
+},
+"25": {
+"year": 1995,
+"artist": "Oasis",
+"title": "Wonderwall"
+},
+"26": {
+"year": 1996,
+"artist": "Spice Girls",
+"title": "Wannabe"
+},
+"27": {
+"year": 2017,
+"artist": "Portugal. The Man",
+"title": "Feel It Still"
+},
+"28": {
+"year": 1981,
+"artist": "The Rolling Stones",
+"title": "Start Me Up"
+},
+"29": {
+"year": 2004,
+"artist": "Gwen Stefani",
+"title": "Hollaback Girl"
+},
+"30": {
+"year": 1976,
+"artist": "Boston",
+"title": "More Than A Feeling"
+},
+"31": {
+"year": 2009,
+"artist": "Owl City",
+"title": "Fireflies"
+},
+"32": {
+"year": 1966,
+"artist": "The Supremes",
+"title": "You Can't Hurry Love"
+},
+"33": {
+"year": 1980,
+"artist": "Lipps Inc.",
+"title": "Funkytown"
+},
+"34": {
+"year": 1975,
+"artist": "Glen Campbell",
+"title": "Rhinestone Cowboy"
+},
+"35": {
+"year": 1973,
+"artist": "Billy Joel",
+"title": "Piano Man"
+},
+"36": {
+"year": 1979,
+"artist": "Little River Band",
+"title": "Cool Change"
+},
+"37": {
+"year": 1989,
+"artist": "Milli Vanilli",
+"title": "Girl You Know It's True"
+},
+"38": {
+"year": 1980,
+"artist": "Blondie",
+"title": "Call Me"
+},
+"39": {
+"year": 1986,
+"artist": "The Bangles",
+"title": "Manic Monday"
+},
+"40": {
+"year": 2021,
+"artist": "Ed Sheeran",
+"title": "Bad Habits"
+},
+"41": {
+"year": 1993,
+"artist": "Counting Crows",
+"title": "Mr. Jones"
+},
+"42": {
+"year": 1989,
+"artist": "Richard Marx",
+"title": "Right Here Waiting"
+},
+"43": {
+"year": 1981,
+"artist": "Queen & David Bowie",
+"title": "Under Pressure"
+},
+"44": {
+"year": 1999,
+"artist": "Jennifer Lopez",
+"title": "If You Had My Love"
+},
+"45": {
+"year": 1966,
+"artist": "Frank Sinatra",
+"title": "Strangers In The Night"
+},
+"46": {
+"year": 2005,
+"artist": "Shakira (feat. Wyclef Jean)",
+"title": "Hips Don't Lie"
+},
+"47": {
+"year": 1974,
+"artist": "ABBA",
+"title": "Waterloo"
+},
+"48": {
+"year": 1998,
+"artist": "Goo Goo Dolls",
+"title": "Iris"
+},
+"49": {
+"year": 1987,
+"artist": "INXS",
+"title": "Need You Tonight"
+},
+"50": {
+"year": 2006,
+"artist": "Amy Winehouse",
+"title": "Rehab"
+},
+"51": {
+"year": 1939,
+"artist": "Glenn Miller",
+"title": "In The Mood"
+},
+"52": {
+"year": 2020,
+"artist": "Dua Lipa",
+"title": "Break My Heart"
+},
+"53": {
+"year": 2012,
+"artist": "Icona Pop (feat. Charli XCX)",
+"title": "I Love It"
+},
+"54": {
+"year": 1977,
+"artist": "Supertramp",
+"title": "Give A Little Bit"
+},
+"55": {
+"year": 1968,
+"artist": "Steppenwolf",
+"title": "Born To Be Wild"
+},
+"56": {
+"year": 2004,
+"artist": "Kelly Clarkson",
+"title": "Since U Been Gone"
+},
+"57": {
+"year": 1994,
+"artist": "TLC",
+"title": "Waterfalls"
+},
+"58": {
+"year": 2014,
+"artist": "Taylor Swift",
+"title": "Shake It Off"
+},
+"59": {
+"year": 1992,
+"artist": "Whitney Houston",
+"title": "I Will Always Love You"
+},
+"60": {
+"year": 2015,
+"artist": "Twenty One Pilots",
+"title": "Stressed Out"
+},
+"61": {
+"year": 1972,
+"artist": "The O'Jays",
+"title": "Love Train"
+},
+"62": {
+"year": 1966
+},
+"63": {
+"year": 1978,
+"artist": "Sylvester",
+"title": "You Make Me Feel (Mighty Real)"
+},
+"64": {
+"year": 1977,
+"artist": "Linda Ronstadt",
+"title": "Blue Bayou"
+},
+"65": {
+"year": 2015,
+"artist": "Sia",
+"title": "Cheap Thrills"
+},
+"66": {
+"year": 2010,
+"artist": "Justin Bieber",
+"title": "Baby"
+},
+"67": {
+"year": 1999,
+"artist": "Moby",
+"title": "Porcelain"
+},
+"68": {
+"year": 1991,
+"artist": "Pearl Jam",
+"title": "Alive"
+},
+"69": {
+"year": 1998,
+"artist": "Barenaked Ladies",
+"title": "One Week"
+},
+"70": {
+"year": 1977
+},
+"71": {
+"year": 2011,
+"artist": "Gotye (feat. Kimbra)",
+"title": "Somebody That I Used To Know"
+},
+"72": {
+"year": 2011,
+"artist": "Jessie J (feat. B.o.B)",
+"title": "Price Tag"
+},
+"73": {
+"year": 1979
+},
+"74": {
+"year": 1958,
+"artist": "Ritchie Valens",
+"title": "La Bamba"
+},
+"75": {
+"year": 1983,
+"artist": "The Police",
+"title": "Every Breath You Take"
+},
+"76": {
+"year": 1920,
+"artist": "Gene Austin",
+"title": "My Blue Heaven"
+},
+"77": {
+"year": 2019
+},
+"78": {
+"year": 1991,
+"artist": "Red Hot Chili Peppers",
+"title": "Under The Bridge"
+},
+"79": {
+"year": 1978,
+"artist": "Blondie",
+"title": "Heart Of Glass"
+},
+"80": {
+"year": 1980,
+"artist": "Kool & The Gang",
+"title": "Celebration"
+},
+"81": {
+"year": 1972,
+"artist": "Mac Davis",
+"title": "Baby Don't Get Hooked On Me"
+},
+"82": {
+"year": 2004
+},
+"83": {
+"year": 1950,
+"artist": "Nat \"King\" Cole",
+"title": "Mona Lisa"
+},
+"84": {
+"year": 1985,
+"artist": "Survivor",
+"title": "Burning Heart"
+},
+"85": {
+"year": 2018,
+"artist": "Juice WRLD",
+"title": "Lucid Dreams"
+},
+"86": {
+"year": 2006,
+"artist": "Nelly Furtado",
+"title": "Maneater"
+},
+"87": {
+"year": 1995,
+"artist": "Alanis Morissette",
+"title": "Ironic"
+},
+"88": {
+"year": 2016,
+"artist": "Florida Georgia Line",
+"title": "H.O.L.Y."
+},
+"89": {
+"year": 1994,
+"artist": "The Cranberries",
+"title": "Zombie"
+},
+"90": {
+"year": 1953,
+"artist": "Dean Martin",
+"title": "That's Amore"
+},
+"91": {
+"year": 1982,
+"artist": "Billy Idol",
+"title": "White Wedding"
+},
+"92": {
+"year": 1992,
+"artist": "R.E.M.",
+"title": "Everybody Hurts"
+},
+"93": {
+"year": 1985,
+"artist": "a-ha",
+"title": "Take On Me"
+},
+"94": {
+"year": 1971,
+"artist": "John Denver",
+"title": "Take Me Home, Country Roads"
+},
+"95": {
+"year": 1991,
+"artist": "Nirvana",
+"title": "Smells Like Teen Spirit"
+},
+"96": {
+"year": 1999,
+"artist": "Christina Aguilera",
+"title": "Genie In A Bottle"
+},
+"97": {
+"year": 1994,
+"artist": "The Offspring",
+"title": "Self Esteem"
+},
+"98": {
+"year": 2016,
+"artist": "The Chainsmokers (feat. Halsey)",
+"title": "Closer"
+},
+"99": {
+"year": 1998,
+"artist": "Lenny Kravitz",
+"title": "Fly Away"
+},
+"100": {
+"year": 1969,
+"artist": "Neil Diamond",
+"title": "Sweet Caroline"
+},
+"101": {
+"year": 2007,
+"artist": "Rihanna (feat. Jay-Z)",
+"title": "Umbrella"
+},
+"102": {
+"year": 1984,
+"artist": "Bruce Springsteen",
+"title": "Dancing In The Dark"
+},
+"103": {
+"year": 2003,
+"artist": "Britney Spears",
+"title": "Toxic"
+},
+"104": {
+"year": 1991
+},
+"105": {
+"year": 1955,
+"artist": "Fats Domino",
+"title": "Ain't That A Shame"
+},
+"106": {
+"year": 1979,
+"artist": "Village People",
+"title": "Y.M.C.A."
+},
+"107": {
+"year": 1997,
+"artist": "Hanson",
+"title": "MMMBop"
+},
+"108": {
+"year": 1976,
+"artist": "Starland Vocal Band",
+"title": "Afternoon Delight"
+},
+"109": {
+"year": 1987,
+"artist": "Fleetwood Mac",
+"title": "Everywhere"
+},
+"110": {
+"year": 1957,
+"artist": "The Everly Brothers",
+"title": "Bye Bye Love"
+},
+"111": {
+"year": 1965
+},
+"112": {
+"year": 2021,
+"artist": "The Kid LAROI & Justin Bieber",
+"title": "Stay"
+},
+"113": {
+"year": 2016,
+"artist": "Dierks Bentley",
+"title": "Somewhere On A Beach"
+},
+"114": {
+"year": 1957,
+"artist": "Elvis Presley",
+"title": "Jailhouse Rock"
+},
+"115": {
+"year": 2020,
+"artist": "Jack Harlow",
+"title": "What's Poppin"
+},
+"116": {
+"year": 1959,
+"artist": "Bobby Darin",
+"title": "Dream Lover"
+},
+"117": {
+"year": 2005
+},
+"118": {
+"year": 2009,
+"artist": "Black Eyed Peas",
+"title": "I Gotta Feeling"
+},
+"119": {
+"year": 1969,
+"artist": "The Beatles",
+"title": "Get Back"
+},
+"120": {
+"year": 1965,
+"artist": "Sonny & Cher",
+"title": "I Got You Babe"
+},
+"121": {
+"year": 2016,
+"artist": "Alessia Cara",
+"title": "Scars To Your Beautiful"
+},
+"122": {
+"year": 2009,
+"artist": "Train",
+"title": "Hey, Soul Sister"
+},
+"123": {
+"year": 1971,
+"artist": "Don McLean",
+"title": "American Pie"
+},
+"124": {
+"year": 2012,
+"artist": "Eric Church",
+"title": "Springsteen"
+},
+"125": {
+"year": 1960,
+"artist": "Chubby Checker",
+"title": "The Twist"
+},
+"126": {
+"year": 1987,
+"artist": "Bill Medley & Jennifer Warnes",
+"title": "(I've Had) The Time Of My Life"
+},
+"127": {
+"year": 2000,
+"artist": "Shaggy",
+"title": "It Wasn't Me"
+},
+"128": {
+"year": 1972,
+"artist": "Carly Simon",
+"title": "You're So Vain"
+},
+"129": {
+"year": 2000,
+"artist": "Destiny's Child",
+"title": "Jumpin', Jumpin'"
+},
+"130": {
+"year": 1988,
+"artist": "Tracy Chapman",
+"title": "Fast Car"
+},
+"131": {
+"year": 1983,
+"artist": "Culture Club",
+"title": "Karma Chameleon"
+},
+"132": {
+"year": 2004,
+"artist": "Akon",
+"title": "Lonely"
+},
+"133": {
+"year": 2004,
+"artist": "Usher (feat. Lil Jon & Ludacris)",
+"title": "Yeah!"
+},
+"134": {
+"year": 1990,
+"artist": "Vanilla Ice",
+"title": "Ice Ice Baby"
+},
+"135": {
+"year": 1993,
+"artist": "Soul Asylum",
+"title": "Runaway Train"
+},
+"136": {
+"year": 1997,
+"artist": "Céline Dion",
+"title": "My Heart Will Go On"
+},
+"137": {
+"year": 1982
+},
+"138": {
+"year": 2022,
+"artist": "Steve Lacy",
+"title": "Bad Habit"
+},
+"139": {
+"year": 1990,
+"artist": "Alice In Chains",
+"title": "Man In The Box"
+},
+"140": {
+"year": 1984,
+"artist": "Tears For Fears",
+"title": "Shout"
+},
+"141": {
+"year": 2000,
+"artist": "Britney Spears",
+"title": "Oops!... I Did It Again"
+},
+"142": {
+"year": 2000,
+"artist": "*NSYNC",
+"title": "Bye Bye Bye"
+},
+"143": {
+"year": 1998,
+"artist": "Fatboy Slim",
+"title": "Praise You"
+},
+"144": {
+"year": 1951,
+"artist": "Hank Williams",
+"title": "Hey, Good Lookin'"
+},
+"145": {
+"year": 2000,
+"artist": "Bon Jovi",
+"title": "It's My Life"
+},
+"146": {
+"year": 1963,
+"artist": "Johnny Cash",
+"title": "Ring Of Fire"
+},
+"147": {
+"year": 1958,
+"artist": "Chuck Berry",
+"title": "Johnny B. Goode"
+},
+"148": {
+"year": 2021,
+"artist": "Lil Nas X (feat. Jack Harlow)",
+"title": "Industry Baby"
+},
+"149": {
+"year": 2022,
+"artist": "Zach Bryan",
+"title": "Something In The Orange"
+},
+"150": {
+"year": 2014,
+"artist": "The Script",
+"title": "Superheroes"
+},
+"151": {
+"year": 2017,
+"artist": "Imagine Dragons",
+"title": "Thunder"
+},
+"152": {
+"year": 2001,
+"artist": "Mary J. Blige",
+"title": "Family Affair"
+},
+"153": {
+"year": 2002,
+"artist": "Avril Lavigne",
+"title": "Sk8er Boi"
+},
+"154": {
+"year": 1977,
+"artist": "Hall & Oates",
+"title": "Rich Girl"
+},
+"155": {
+"year": 1976,
+"artist": "Eagles",
+"title": "Hotel California"
+},
+"156": {
+"year": 2020,
+"artist": "Roddy Ricch",
+"title": "The Box"
+},
+"157": {
+"year": 1992
+},
+"158": {
+"year": 1988,
+"artist": "Roxette",
+"title": "The Look"
+},
+"159": {
+"year": 1974
+},
+"160": {
+"year": 1971,
+"artist": "Janis Joplin",
+"title": "Me and Bobby McGee"
+},
+"161": {
+"year": 1974,
+"artist": "Steve Miller Band",
+"title": "The Joker"
+},
+"162": {
+"year": 1978,
+"artist": "Gerry Rafferty",
+"title": "Baker Street"
+},
+"163": {
+"year": 1986,
+"artist": "Paul Simon",
+"title": "You Can Call Me Al"
+},
+"164": {
+"year": 1983,
+"artist": "Prince",
+"title": "Little Red Corvette"
+},
+"165": {
+"year": 1987,
+"artist": "Whitney Houston",
+"title": "I Wanna Dance With Somebody (Who Loves Me)"
+},
+"166": {
+"year": 1967,
+"artist": "Aretha Franklin",
+"title": "Respect"
+},
+"167": {
+"year": 2010,
+"artist": "Aloe Blacc",
+"title": "I Need A Dollar"
+},
+"168": {
+"year": 1990,
+"artist": "Biz Markie",
+"title": "Just A Friend"
+},
+"169": {
+"year": 1996,
+"artist": "No Doubt",
+"title": "Don't Speak"
+},
+"170": {
+"year": 2012
+},
+"171": {
+"year": 2010,
+"artist": "Katy Perry",
+"title": "Firework"
+},
+"172": {
+"year": 1990,
+"artist": "AC/DC",
+"title": "Thunderstruck"
+},
+"173": {
+"year": 1976,
+"artist": "Wings",
+"title": "Silly Love Songs"
+},
+"174": {
+"year": 2010
+},
+"175": {
+"year": 1975,
+"artist": "Van McCoy",
+"title": "The Hustle"
+},
+"176": {
+"year": 1974
+},
+"177": {
+"year": 2021,
+"artist": "Olivia Rodrigo",
+"title": "Drivers License"
+},
+"178": {
+"year": 1999,
+"artist": "Backstreet Boys",
+"title": "I Want It That Way"
+},
+"179": {
+"year": 2004,
+"artist": "Eric Prydz",
+"title": "Call On Me"
+},
+"180": {
+"year": 2014,
+"artist": "Calvin Harris",
+"title": "Summer"
+},
+"181": {
+"year": 2012,
+"artist": "Kip Moore",
+"title": "Somethin' 'Bout A Truck"
+},
+"182": {
+"year": 1997,
+"artist": "The Verve",
+"title": "Bitter Sweet Symphony"
+},
+"183": {
+"year": 2008,
+"artist": "Coldplay",
+"title": "Viva La Vida"
+},
+"184": {
+"year": 2014,
+"artist": "J. Cole",
+"title": "No Role Modelz"
+},
+"185": {
+"year": 1991
+},
+"186": {
+"year": 1991,
+"artist": "Deee-Lite",
+"title": "Groove Is In The Heart"
+},
+"187": {
+"year": 2005,
+"artist": "50 Cent (feat. Olivia)",
+"title": "Candy Shop"
+},
+"188": {
+"year": 2001,
+"artist": "Destiny's Child",
+"title": "Survivor"
+},
+"189": {
+"year": 1970,
+"artist": "The Kinks",
+"title": "Lola"
+},
+"190": {
+"year": 1965,
+"artist": "Four Tops",
+"title": "I Can't Help Myself (Sugar Pie, Honey Bunch)"
+},
+"191": {
+"year": 1995,
+"artist": "The Smashing Pumpkins",
+"title": "1979"
+},
+"192": {
+"year": 1992,
+"artist": "Billy Ray Cyrus",
+"title": "Achy Breaky Heart"
+},
+"193": {
+"year": 2013,
+"artist": "Pitbull (feat. Ke$ha)",
+"title": "Timber"
+},
+"194": {
+"year": 2016,
+"artist": "Rihanna (feat. Drake)",
+"title": "Work"
+},
+"195": {
+"year": 2023,
+"artist": "Miley Cyrus",
+"title": "Flowers"
+},
+"196": {
+"year": 2013,
+"artist": "Daft Punk (feat. Pharrell Williams & Nile Rodgers)",
+"title": "Get Lucky"
+},
+"197": {
+"year": 2003,
+"artist": "50 Cent",
+"title": "In Da Club"
+},
+"198": {
+"year": 2015,
+"artist": "Rascal Flatts",
+"title": "I Like The Sound Of That"
+},
+"199": {
+"year": 1983,
+"artist": "Eurythmics",
+"title": "Sweet Dreams (Are Made Of This)"
+},
+"200": {
+"year": 1958,
+"artist": "The Platters",
+"title": "Smoke Gets In Your Eyes"
+},
+"201": {
+"year": 1996,
+"artist": "Mark Morrison",
+"title": "Return Of The Mack"
+},
+"202": {
+"year": 1984
+},
+"203": {
+"year": 2017,
+"artist": "Kendrick Lamar",
+"title": "Humble"
+},
+"204": {
+"year": 1989,
+"artist": "Phil Collins",
+"title": "Another Day In Paradise"
+},
+"205": {
+"year": 1986,
+"artist": "Cyndi Lauper",
+"title": "True Colors"
+},
+"206": {
+"year": 2016,
+"artist": "Rae Sremmurd (feat. Gucci Mane)",
+"title": "Black Beatles"
+},
+"207": {
+"year": 1961,
+"artist": "Ray Charles",
+"title": "Hit The Road Jack"
+},
+"208": {
+"year": 1997,
+"artist": "Chumbawamba",
+"title": "Tubthumping"
+},
+"209": {
+"year": 1998,
+"artist": "Shania Twain",
+"title": "That Don't Impress Me Much"
+},
+"210": {
+"year": 1956
+},
+"211": {
+"year": 1995,
+"artist": "Coolio (feat. L.V.)",
+"title": "Gangsta's Paradise"
+},
+"212": {
+"year": 1993,
+"artist": "Reel 2 Real (feat. The Mad Stuntman)",
+"title": "I Like To Move It"
+},
+"213": {
+"year": 1999,
+"artist": "Ludacris",
+"title": "What's Your Fantasy"
+},
+"214": {
+"year": 2007,
+"artist": "Sean Kingston",
+"title": "Beautiful Girls"
+},
+"215": {
+"year": 2002,
+"artist": "Sheryl Crow",
+"title": "Soak Up The Sun"
+},
+"216": {
+"year": 1987,
+"artist": "Def Leppard",
+"title": "Pour Some Sugar On Me"
+},
+"217": {
+"year": 1987,
+"artist": "Salt-N-Pepa",
+"title": "Push It"
+},
+"218": {
+"year": 1996,
+"artist": "Blackstreet (feat. Dr. Dre & Queen Pen)",
+"title": "No Diggity"
+},
+"219": {
+"year": 1997,
+"artist": "Aqua",
+"title": "Barbie Girl"
+},
+"220": {
+"year": 1975,
+"artist": "Sweet",
+"title": "Ballroom Blitz"
+},
+"221": {
+"year": 1984,
+"artist": "Bryan Adams",
+"title": "Heaven"
+},
+"222": {
+"year": 2009,
+"artist": "Iyaz",
+"title": "Replay"
+},
+"223": {
+"year": 1964,
+"artist": "Roy Orbison",
+"title": "Oh, Pretty Woman"
+},
+"224": {
+"year": 1994,
+"artist": "Rednex",
+"title": "Cotton Eye Joe"
+},
+"225": {
+"year": 2001,
+"artist": "Nickelback",
+"title": "How You Remind Me"
+},
+"226": {
+"year": 1987,
+"artist": "U2",
+"title": "With Or Without You"
+},
+"227": {
+"year": 1965,
+"artist": "James Brown",
+"title": "I Got You (I Feel Good)"
+},
+"228": {
+"year": 1968,
+"artist": "Marvin Gaye",
+"title": "I Heard It Through The Grapevine"
+},
+"229": {
+"year": 2014,
+"artist": "Meghan Trainor",
+"title": "All About That Bass"
+},
+"230": {
+"year": 1961,
+"artist": "The Isley Brothers",
+"title": "Twist And Shout"
+},
+"231": {
+"year": 1994,
+"artist": "Hootie & The Blowfish",
+"title": "Let Her Cry"
+},
+"232": {
+"year": 2008,
+"artist": "Duffy",
+"title": "Mercy"
+},
+"233": {
+"year": 1981,
+"artist": "Rick James",
+"title": "Super Freak"
+},
+"234": {
+"year": 2001,
+"artist": "Jimmy Eat World",
+"title": "The Middle"
+},
+"235": {
+"year": 1980,
+"artist": "Pink Floyd",
+"title": "Another Brick In The Wall"
+},
+"236": {
+"year": 2012
+},
+"237": {
+"year": 1981,
+"artist": "Journey",
+"title": "Don't Stop Believin'"
+},
+"238": {
+"year": 1973,
+"artist": "Jim Croce",
+"title": "Bad, Bad Leroy Brown"
+},
+"239": {
+"year": 1998,
+"artist": "New Radicals",
+"title": "You Get What You Give"
+},
+"240": {
+"year": 1963,
+"artist": "The Beach Boys",
+"title": "Surfin' U.S.A."
+},
+"241": {
+"year": 1992,
+"artist": "Sir Mix-A-Lot",
+"title": "Baby Got Back"
+},
+"242": {
+"year": 2007,
+"artist": "Alicia Keys",
+"title": "No One"
+},
+"243": {
+"year": 1982,
+"artist": "Yazoo",
+"title": "Don't Go"
+},
+"244": {
+"year": 2003,
+"artist": "Beyoncé (feat. Jay-Z)",
+"title": "Crazy In Love"
+},
+"245": {
+"year": 1954,
+"artist": "Bill Haley & His Comets",
+"title": "(We're Gonna) Rock Around The Clock"
+},
+"246": {
+"year": 2006,
+"artist": "Gnarls Barkley",
+"title": "Crazy"
+},
+"247": {
+"year": 2021,
+"artist": "Chris Stapleton",
+"title": "You Should Probably Leave"
+},
+"248": {
+"year": 1961,
+"artist": "Dion",
+"title": "The Wanderer"
+},
+"249": {
+"year": 2000,
+"artist": "Daft Punk",
+"title": "One More Time"
+},
+"250": {
+"year": 1988,
+"artist": "Enya",
+"title": "Orinoco Flow"
+},
+"251": {
+"year": 2002,
+"artist": "Nelly (feat. Kelly Rowland)",
+"title": "Dilemma"
+},
+"252": {
+"year": 1986
+},
+"253": {
+"year": 2022,
+"artist": "Harry Styles",
+"title": "As It Was"
+},
+"254": {
+"year": 2021,
+"artist": "Justin Bieber",
+"title": "Anyone"
+},
+"255": {
+"year": 1967,
+"artist": "The Doors",
+"title": "Light My Fire"
+},
+"256": {
+"year": 1994,
+"artist": "Soundgarden",
+"title": "Black Hole Sun"
+},
+"257": {
+"year": 2019,
+"artist": "Harry Styles",
+"title": "Adore You"
+},
+"258": {
+"year": 1982,
+"artist": "Daryl Hall & John Oates",
+"title": "Maneater"
+},
+"259": {
+"year": 2006
+},
+"260": {
+"year": 1970,
+"artist": "The Beatles",
+"title": "Let It Be"
+},
+"261": {
+"year": 1954,
+"artist": "Ray Charles",
+"title": "I've Got A Woman"
+},
+"262": {
+"year": 1994,
+"artist": "Wet Wet Wet",
+"title": "Love Is All Around"
+},
+"263": {
+"year": 2001,
+"artist": "Alicia Keys",
+"title": "Fallin'"
+},
+"264": {
+"year": 2003,
+"artist": "Black Eyed Peas",
+"title": "Where Is The Love?"
+},
+"265": {
+"year": 1984,
+"artist": "Prince",
+"title": "Purple Rain"
+},
+"266": {
+"year": 2006,
+"artist": "Lily Allen",
+"title": "Smile"
+},
+"267": {
+"year": 2003
+},
+"268": {
+"year": 2020
+},
+"269": {
+"year": 1965,
+"artist": "The Byrds",
+"title": "Mr. Tambourine Man"
+},
+"270": {
+"year": 1967,
+"artist": "Neil Diamond",
+"title": "Girl, You'll Be A Woman Soon"
+},
+"271": {
+"year": 2007,
+"artist": "Soulja Boy",
+"title": "Crank That"
+},
+"272": {
+"year": 1981,
+"artist": "Toni Basil",
+"title": "Hey Mickey"
+},
+"273": {
+"year": 1973,
+"artist": "Dolly Parton",
+"title": "Jolene"
+},
+"274": {
+"year": 1969,
+"artist": "The Archies",
+"title": "Sugar, Sugar"
+},
+"275": {
+"year": 1978,
+"artist": "ABBA",
+"title": "Take A Chance On Me"
+},
+"276": {
+"year": 1975,
+"artist": "Frankie Valli & The Four Seasons",
+"title": "December, 1963 (Oh, What A Night)"
+},
+"277": {
+"year": 2005
+},
+"278": {
+"year": 1952,
+"artist": "Kay Starr",
+"title": "Wheel Of Fortune"
+},
+"279": {
+"year": 1974,
+"artist": "Golden Earring",
+"title": "Radar Love"
+},
+"280": {
+"year": 1975,
+"artist": "Hot Chocolate",
+"title": "You Sexy Thing"
+},
+"281": {
+"year": 1971,
+"artist": "David Bowie",
+"title": "Life On Mars?"
+},
+"282": {
+"year": 2022,
+"artist": "Post Malone (feat. Doja Cat)",
+"title": "I Like You (A Happier Song)"
+},
+"283": {
+"year": 2018,
+"artist": "Lewis Capaldi",
+"title": "Someone You Loved"
+},
+"284": {
+"year": 1972,
+"artist": "Looking Glass",
+"title": "Brandy (You're A Fine Girl)"
+},
+"285": {
+"missing": true
+},
+"286": {
+"year": 1978,
+"artist": "Chic",
+"title": "Le Freak"
+},
+"287": {
+"year": 2008,
+"artist": "Lady Gaga",
+"title": "Poker Face"
+},
+"288": {
+"year": 1993,
+"artist": "Culture Beat",
+"title": "Mr. Vain"
+},
+"289": {
+"year": 1978,
+"artist": "Meat Loaf",
+"title": "Paradise By The Dashboard Light"
+},
+"290": {
+"year": 2021
+},
+"291": {
+"year": 2019,
+"artist": "Tones And I",
+"title": "Dance Monkey"
+},
+"292": {
+"year": 2019,
+"artist": "Doja Cat",
+"title": "Say So"
+},
+"293": {
+"year": 2010,
+"artist": "Trampled By Turtles",
+"title": "Wait So Long"
+},
+"294": {
+"year": 2013,
+"artist": "Miley Cyrus",
+"title": "Wrecking Ball"
+},
+"295": {
+"year": 1963,
+"artist": "Jan & Dean",
+"title": "Surf City"
+},
+"296": {
+"year": 2006,
+"artist": "Fergie (feat. Ludacris)",
+"title": "Glamorous"
+},
+"297": {
+"year": 1971,
+"artist": "Three Dog Night",
+"title": "Joy To The World"
+},
+"298": {
+"year": 1977,
+"artist": "Commodores",
+"title": "Easy"
+},
+"299": {
+"year": 2002,
+"artist": "Missy Elliott",
+"title": "Work It"
+},
+"300": {
+"year": 1980,
+"artist": "AC/DC",
+"title": "You Shook Me All Night Long"
+},
+"301": {
+"year": 2019,
+"artist": "The Weeknd",
+"title": "Blinding Lights"
+},
+"302": {
+"year": 1966,
+"artist": "The Mamas & The Papas",
+"title": "Monday, Monday"
+},
+"303": {
+"year": 1958,
+"artist": "The Champs",
+"title": "Tequila"
+},
+"304": {
+"year": 1975,
+"artist": "Aerosmith",
+"title": "Walk This Way"
+},
+"305": {
+"year": 1970,
+"artist": "Simon & Garfunkel",
+"title": "Bridge Over Troubled Water"
+},
+"306": {
+"year": 1974,
+"artist": "Lynyrd Skynyrd",
+"title": "Sweet Home Alabama"
+},
+"307": {
+"year": 1968
+},
+"308": {
+"year": 2012,
+"artist": "Mumford & Sons",
+"title": "I Will Wait"
+},
+"309": {
+"year": 2013,
+"artist": "John Legend",
+"title": "All Of Me"
+}
+}
+}
