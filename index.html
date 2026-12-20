@@ -11,7 +11,7 @@
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="stylesheet" href="style.css">
-<script src="vendor/jsQR.js" defer></script>
+<script src="jsqr.js" defer></script>
 <script src="app.js" defer></script>
 </head>
 <body>
@@ -178,6 +178,14 @@
     </div>
 
     <div class="card">
+      <h2>Apple Music library</h2>
+      <p class="hint">Loads Apple Music's own playlists: hits for every year (feeds "Apple Music year hits") and decade genre Essentials (become genre packs). Takes a few minutes the first time, then it's stored on this phone.</p>
+      <p class="hint" id="lib-status"></p>
+      <div class="progress"><div id="lib-prog"></div></div>
+      <button class="btn small" id="btn-build-lib">Load / refresh Apple Music library</button>
+    </div>
+
+    <div class="card">
       <h2>Apple Music</h2>
       <p class="hint" id="am-status"></p>
       <textarea id="token" rows="3" placeholder="Paste developer token (from token.html)"></textarea>
@@ -196,6 +204,12 @@
     <div class="card">
       <h2>Blocked songs</h2>
       <div id="blocked"></div>
+    </div>
+
+    <div class="card">
+      <h2>Diagnostics</h2>
+      <pre id="diag" class="hint" style="white-space:pre-wrap;margin:0"></pre>
+      <button class="btn small" id="btn-test">Test a song lookup</button>
     </div>
 
     <div class="card">

@@ -7,7 +7,7 @@ Scan a Hitster card (US deck `aaaa0023`) to hear a song from that card's year. P
 Do this on a computer. Uploading folders is hard from a phone.
 
 1. On github.com, click **New repository**, name it `year-game`, make it **Public**, and click **Create**.
-2. On the new repo page, click **uploading an existing file**. Drag in **everything inside** the `year-game` folder, including the `data` and `vendor` folders, then click **Commit changes**.
+2. On the new repo page, click **uploading an existing file**. Select **all the files inside** the `year-game` folder and drag them in. There are no sub-folders. Then click **Commit changes**. If you uploaded an older version that had `data` and `vendor` folders, upload these files over it; the old folders can stay.
 3. Go to **Settings → Pages**. Under *Build and deployment*, set Source to **Deploy from a branch**, Branch to **main**, folder **/ (root)**, then click **Save**.
 4. After about a minute the game is live at `https://YOUR-USERNAME.github.io/year-game/`.
 5. On the iPhone, open that address in Safari, tap **Share → Add to Home Screen**, and allow camera access the first time.
@@ -30,11 +30,19 @@ Until this is done, the game plays **30-second previews** from Apple's public ca
 - **No repeats:** each game never repeats a song. Settings → No repeats lets you also remember songs across game nights, and has a reset button.
 - **Clip:** a random length between the two numbers in Settings (default 10–20 seconds). The start point can be the beginning, just past the intro, or random. **Replay** and **+10 sec** are on the play screen.
 
+## Apple Music library (built in)
+
+After you sign in to Apple Music, the game loads Apple Music's own editorial playlists one time, which takes a few minutes. It looks for **year hits** playlists for every year from 1950 on (like "Pop Hits 1986"), which feed the **Apple Music year hits** slider, and decade **Essentials** playlists for about 20 genres (like "'80s Country Essentials"), which become **genre packs** you can switch on. Only playlists made by Apple Music are used. You can refresh the library any time under Settings → Apple Music library.
+
+## If songs won't play
+
+Open Settings → **Diagnostics** and tap **Test a song lookup**. It shows whether the card list loaded, which music source is active, and why the last song was skipped.
+
 ## Cards
 
-- `data/cards.json` holds every card number with its year and, where known, the original artist and title.
+- `cards.json` holds every card number with its year and, where known, the original artist and title.
 - Cards **23** and **285** are missing. Scanning one, or any unknown code, shows **"Card missing — add card"** and lets you type the year.
-- 29 cards don't have their original song name yet. Their years still work. Add the names to `data/cards.json` (`"artist"` and `"title"`) when you have them.
+- 29 cards don't have their original song name yet. Their years still work. Add the names to `cards.json` (`"artist"` and `"title"`) when you have them.
 
 ## Backup
 
