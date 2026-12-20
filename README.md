@@ -24,7 +24,8 @@ Until this is done, the game plays **30-second previews** from Apple's public ca
 ## How songs are picked
 
 - **Song mix sliders** (Settings) set how often each source is used: original card songs, Billboard Year-End Hot 100 (1959–2025), friends' playlists and genre packs. The pick is a plain weighted random draw, with no AI involved.
-- If no other source has a song for a card's year (for example, the 1920s–1950s cards), the card's **original song** plays.
+- If no other song is found within about 12 seconds, the card's **original song** plays, even when its slider is at 0%. Only a missing card or one with no song name can come up empty.
+- **Playlists** are checked once when you add them: the original release year is looked up, explicit songs are swapped for the clean edit (or skipped if there isn't one), and everything needed to play them is saved, so they start instantly in the game.
 - **Explicit songs never play.** A song is skipped if Apple marks it explicit, if its title is censored (`F**k`), or if *any* version of it is marked explicit and Apple has no version marked clean. When a clean edit exists, the clean edit plays. The **Problem with this song? → Block it** button permanently removes anything that slips through.
 - **Years:** for Billboard songs, the app uses the earliest release year Apple has, kept within 3 years before the chart year. For example, "Careless Whisper" charted in 1985 but counts as 1984. Playlist songs use the earliest release year Apple has. You can correct any song's year on the reveal screen.
 - **No repeats:** each game never repeats a song. Settings → No repeats lets you also remember songs across game nights, and has a reset button.

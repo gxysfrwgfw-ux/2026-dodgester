@@ -21,13 +21,13 @@ S.mix = Object.assign({}, DEFAULTS.mix, S.mix || {});
 const saveSettings = () => LS.set('settings', S);
 
 let sources = LS.get('sources', { playlists: [], packs: [] });
-const saveSources = () => LS.set('sources', sources);
+const saveSources = () => IDB.set('sources', sources); // resolves true if it really saved
 // Big data lives in IndexedDB (localStorage is limited to ~5 MB on iPhone)
 const IDB = {
   db: null,
   open() { return this.db || (this.db = new Promise((res, rej) => { const r = indexedDB.open('yeargame', 1); r.onupgradeneeded = () => r.result.createObjectStore('kv'); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); })); },
   async get(k, d) { try { const db = await this.open(); return await new Promise(res => { const q = db.transaction('kv').objectStore('kv').get(k); q.onsuccess = () => res(q.result === undefined ? d : q.result); q.onerror = () => res(d); }); } catch (e) { return d; } },
-  async set(k, v) { try { const db = await this.open(); await new Promise(res => { const t = db.transaction('kv', 'readwrite'); t.objectStore('kv').put(v, k); t.oncomplete = res; t.onerror = res; }); } catch (e) { } },
+  async set(k, v) { try { const db = await this.open(); return await new Promise(res => { const t = db.transaction('kv', 'readwrite'); t.objectStore('kv').put(v, k); t.oncomplete = () => res(true); t.onerror = () => res(false); t.onabort = () => res(false); }); } catch (e) { return false; } },
 };
 let cache = {};          // song key -> resolved info or {fail:reason}
 let appleLib = null;     // {built, storefront, years:{Y:[[artist,title,guessYear]]}, packs:[{id,name,tracks:[[artist,title,guessYear]]}]}
@@ -51,6 +51,9 @@ async function loadData() {
   try { BILLBOARD = await get('billboard.json'); } catch (e) { diag.dataError = 'Billboard list missing: ' + e.message; }
   cache = await IDB.get('cache', {});
   appleLib = await IDB.get('appleLib', null);
+  const saved = await IDB.get('sources', null);
+  if (saved) sources = Object.assign({ playlists: [], packs: [] }, saved);
+  else if (sources.playlists.length || sources.packs.length) { if (await IDB.set('sources', sources)) localStorage.removeItem('yg.sources'); } // move old localStorage copy
 }
 function cardInfo(n) {
   if (customCards[n]) return { year: +customCards[n] };
@@ -195,8 +198,10 @@ const Preview = {
       document.head.appendChild(s);
     });
   },
-  async search(term) {
-    const wait = 2600 - (Date.now() - this.lastCall); // public catalog allows ~20 lookups/minute
+  q: Promise.resolve(),
+  search(term) { const run = this.q.then(() => this._search(term)); this.q = run.catch(() => { }); return run; }, // one at a time
+  async _search(term) {
+    const wait = 3200 - (Date.now() - this.lastCall); // public catalog allows ~20 lookups/minute
     if (wait > 0) await new Promise(r => setTimeout(r, wait));
     this.lastCall = Date.now();
     const d = await this.jsonp('https://itunes.apple.com/search?media=music&entity=song&limit=25&country=US&term=' + encodeURIComponent(term));
@@ -221,21 +226,28 @@ const Preview = {
 };
 const P = () => (Apple.ready && Apple.authorized ? Apple : Preview);
 const usingApple = () => P() === Apple;
+// Lookups use Apple's catalog whenever a token is saved (works without sign-in, no 20/minute limit).
+// 'a' = Apple playback, 'c' = Apple catalog lookup + preview playback, 'p' = public previews only.
+const lookupMode = () => usingApple() ? 'a' : Apple.ready ? 'c' : 'p';
 
 /* ---------------- song resolution ---------------- */
 // Finds the playable, non-explicit version of a song and its original release year.
 // opts.cardYear: trust this year (card songs). opts.chartYear: Billboard year-end chart year (sanity bound).
 async function resolveSong(artist, title, opts = {}) {
   const key = songKey(artist, title);
-  const provider = usingApple() ? 'a' : 'p';
+  const provider = lookupMode();
   const c = cache[key];
-  if (c && c.p === provider) return c;
+  if (c && c.p === provider && !(opts.fresh && c.fail)) return c;
   let versions;
   const term = `${bareTitle(title) || title} ${primaryArtist(artist)}`;
-  try { versions = await P().search(term); }
+  const search = async t => { if (Apple.ready) { try { return await Apple.search(t); } catch (e) { } } return Preview.search(t); };
+  try { versions = await search(term); }
   catch (e) { diag.lastLookup = { term, error: String(e && (e.message || e.errorCode) || e), mode: provider }; diag.fails.lookup = (diag.fails.lookup || 0) + 1; return { fail: 'lookup', key }; }
-  const matches = versions.filter(v => titleMatch(title, v.title) && artistMatch(artist, v.artist)
-    && !BAD_ARTIST.test(v.artist) && (!BAD_VERSION.test(v.title + ' ' + v.album) || BAD_VERSION.test(title)));
+  const filt = vs => vs.filter(v => titleMatch(title, v.title) && artistMatch(artist, v.artist) && !BAD_ARTIST.test(v.artist));
+  let base = filt(versions);
+  if (!base.length && opts.loose) { try { base = filt(await search(bareTitle(title) || title)); } catch (e) { } } // card songs: retry with the title alone
+  const strict = base.filter(v => !BAD_VERSION.test(v.title + ' ' + v.album) || BAD_VERSION.test(title));
+  const matches = strict.length || !opts.loose ? strict : base; // card songs may fall back to a live/alternate version
   let out;
   if (/\*/.test(title)) out = { fail: 'explicit' };
   else if (!matches.length) out = { fail: 'notfound' };
@@ -245,7 +257,7 @@ async function resolveSong(artist, title, opts = {}) {
     let pool;
     if (anyExplicit) pool = clean;              // explicit exists: only a version Apple marks as edited/clean is safe
     else pool = matches.filter(v => v.rating !== 'explicit');
-    if (!usingApple()) pool = pool.filter(v => v.preview);
+    if (provider !== 'a') pool = pool.filter(v => v.preview);
     if (!pool.length) out = { fail: anyExplicit ? 'explicit' : 'unplayable' };
     else {
       const years = matches.map(v => v.year).filter(y => y && y > 1899);
@@ -348,10 +360,10 @@ function candidates(source, year) {
     if (appleLib) for (const y of [year, year + 1]) (appleLib.years[y] || []).forEach(([artist, title]) => list.push({ artist, title, chartYear: y, src: 'apple' }));
   } else if (source === 'playlists') {
     sources.playlists.filter(p => !S.enabledPlaylists || S.enabledPlaylists.includes(p.id))
-      .forEach(p => p.tracks.forEach(t => list.push({ artist: t.artist, title: t.title, knownYear: t.year, src: 'playlists' })));
+      .forEach(p => p.tracks.forEach(t => list.push({ artist: t.artist, title: t.title, knownYear: t.year, src: 'playlists', ready: t.id ? t : null })));
   } else if (source === 'packs') {
     sources.packs.filter(p => S.enabledPacks.includes(p.id))
-      .forEach(p => p.tracks.forEach(t => list.push({ artist: t.artist, title: t.title, knownYear: t.year, src: 'packs' })));
+      .forEach(p => p.tracks.forEach(t => list.push({ artist: t.artist, title: t.title, knownYear: t.year, src: 'packs', ready: t.id ? t : null })));
     if (appleLib) appleLib.packs.filter(p => S.enabledPacks.includes(p.id))
       .forEach(p => p.tracks.forEach(([artist, title, g]) => { if (!g || (g >= year && g <= year + 6)) list.push({ artist, title, src: 'packs' }); }));
   }
@@ -365,6 +377,7 @@ function candidates(source, year) {
     if (fixed != null) return +fixed === year;
     if (c.knownYear != null) return c.knownYear === year;
     const cached = cache[k];
+    if (cached && cached.fail && cached.p === lookupMode()) return false;
     if (cached && cached.year && !cached.fail) return cached.year === year;
     return true;
   });
@@ -373,9 +386,14 @@ function shuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.fl
 
 async function pickSong(cardNum, year, status) {
   const pools = {};
-  for (const s of ['cards', 'billboard', 'apple', 'playlists', 'packs']) if ((S.mix[s] || 0) > 0) pools[s] = shuffle(candidates(s, year));
-  let tries = 0; const maxTries = usingApple() ? 30 : 8;
-  while (tries < maxTries) {
+  const known = c => { const x = cache[songKey(c.artist, c.title)]; return x && !x.fail && x.year === year; };
+  for (const s of ['cards', 'billboard', 'apple', 'playlists', 'packs']) if ((S.mix[s] || 0) > 0) {
+    const l = shuffle(candidates(s, year)); pools[s] = [...l.filter(known), ...l.filter(c => !known(c))];
+  }
+  const why = {}; const skip = r => { why[r] = (why[r] || 0) + 1; };
+  let tries = 0; const maxTries = lookupMode() === 'p' ? 4 : 30;
+  const deadline = Date.now() + 12000; // after this, play the card's own song
+  while (tries < maxTries && Date.now() < deadline) {
     const live = Object.keys(pools).filter(s => pools[s].length);
     if (!live.length) break;
     const total = live.reduce((t, s) => t + S.mix[s], 0);
@@ -383,21 +401,26 @@ async function pickSong(cardNum, year, status) {
     for (const s of live) { r -= S.mix[s]; if (r <= 0) { src = s; break; } }
     const cand = pools[src].shift();
     tries++;
-    status && status(tries > 1 ? 'Finding a clean song from ' + year + '…' : 'Finding a song…');
-    const info = await resolveSong(cand.artist, cand.title, cand);
-    if (info.fail) continue;
+    status && status(tries > 1 ? `Finding a song… (${tries})` : 'Finding a song…');
+    const rd = cand.ready; // imported playlist song: already checked, plays without a lookup
+    const info = rd && (usingApple() || rd.preview) ? Object.assign({}, rd, { key: songKey(cand.artist, cand.title) })
+      : await resolveSong(cand.artist, cand.title, cand);
+    if (info.fail) { skip(info.fail); continue; }
     const y = yearFix[info.key] != null ? +yearFix[info.key] : info.year;
-    if (y !== year) continue;
-    if (!genreOk(info)) continue;
+    if (y !== year) { skip('year'); continue; }
+    if (!genreOk(info)) { skip('genre'); continue; }
     return Object.assign({}, info, { year: y, src: cand.src });
   }
-  // Fallback: the scanned card's own song
+  // Fallback: the scanned card's own song, whatever the song-mix sliders say.
+  // fresh = ignore an earlier failure, loose = also try the title alone and accept alternate versions.
   const c = CARDS[cardNum];
   if (c && c.title) {
-    const info = await resolveSong(c.artist, c.title, { cardYear: c.year });
-    if (!info.fail) return Object.assign({}, info, { year: c.year, src: 'cards', fallback: true });
+    status && status('Finding a song…');
+    const info = await resolveSong(c.artist, c.title, { cardYear: year, fresh: true, loose: true });
+    if (!info.fail) return Object.assign({}, info, { year, src: 'cards', fallback: true });
+    skip(info.fail);
   }
-  return null;
+  return { none: true, tries, why };
 }
 
 /* ---------------- UI helpers ---------------- */
@@ -507,8 +530,10 @@ async function playCard(num, year) {
   $('prog').style.width = '0';
   current = { num, year, song: null };
   const song = await pickSong(num, year, m => $('play-msg').textContent = m);
-  if (!song) {
-    $('play-msg').textContent = `No playable clean song found for ${year}.`;
+  if (!song || song.none) {
+    const W = { year: 'from a different year', genre: 'outside your genre filter', notfound: 'not found', explicit: 'explicit only', unplayable: 'not playable', lookup: 'lookup error' };
+    const why = Object.entries((song && song.why) || {}).map(([k, v]) => `${v} ${W[k] || k}`).join(', ');
+    $('play-msg').textContent = `Couldn't find a playable song for this card. Tap Reveal to see the answer.` + (why ? ` (Checked: ${why}.)` : ` (No songs to try for this card.)`);
     $('btn-reveal').disabled = false;
     current.song = { year, title: '(no song)', artist: '', art: '' };
     return;
@@ -678,18 +703,38 @@ function renderHome() {
 async function importTracks(urls, label) {
   if (!Apple.ready) throw new Error('Add your Apple Music developer token first');
   let all = [], names = [];
-  for (const u of urls) { const r = await Apple.playlistTracks(u); all.push(...r.tracks); names.push(r.name); }
-  const out = [], seen = new Set();
-  let i = 0;
-  for (const t of all) {
-    i++; toast(`${label}: checking years ${i}/${all.length}`, 1500);
-    const k = songKey(t.artist, t.title); if (seen.has(k)) continue; seen.add(k);
-    const info = await resolveSong(t.artist, t.title, {});
-    if (info.fail || !info.year) continue;
-    out.push({ artist: t.artist, title: t.title, year: info.year });
-    await new Promise(r => setTimeout(r, 120));
-  }
-  return { names, tracks: out, skipped: all.length - out.length };
+  for (const u of urls) { toast(`${label}: loading playlist…`, 2000); const r = await Apple.playlistTracks(u); all.push(...r.tracks); names.push(r.name); }
+  const uniq = [], seen = new Set(); let dup = 0;
+  for (const t of all) { const k = songKey(t.artist, t.title); if (seen.has(k)) { dup++; continue; } seen.add(k); uniq.push(t); }
+  const out = new Array(uniq.length); let explicit = 0, done = 0;
+  // One catalog search per song finds the original release year (playlists often hold remasters)
+  // and a clean edit when the playlist's version is explicit. If the search fails, the song is kept as-is.
+  const check = async (t, i) => {
+    if (/\*/.test(t.title)) { explicit++; return; }
+    let m = [];
+    try {
+      m = (await Apple.search(`${bareTitle(t.title) || t.title} ${primaryArtist(t.artist)}`)).filter(v => titleMatch(t.title, v.title)
+        && artistMatch(t.artist, v.artist) && !BAD_ARTIST.test(v.artist) && (!BAD_VERSION.test(v.title + ' ' + v.album) || BAD_VERSION.test(t.title)));
+    } catch (e) { }
+    let v = t;
+    if (t.rating !== 'clean' && (t.rating === 'explicit' || m.some(x => x.rating === 'explicit'))) {
+      v = m.find(x => x.rating === 'clean');
+      if (!v) { explicit++; return; } // no clean edit exists
+    }
+    const ys = [t, ...m].map(x => x.year).filter(y => y && y > 1899);
+    out[i] = { artist: t.artist, title: t.title, year: ys.length ? Math.min(...ys) : null, id: v.id, art: v.art, preview: v.preview,
+      duration: v.duration, genres: [...new Set([t, ...m].flatMap(x => x.genres || []))] };
+  };
+  let next = 0;
+  const worker = async () => { while (next < uniq.length) { const i = next++; await check(uniq[i], i); done++; if (done % 10 === 0) toast(`${label}: checked ${done}/${uniq.length}`, 1500); } };
+  await Promise.all(Array.from({ length: 6 }, worker));
+  const tracks = out.filter(t => t && t.year);
+  return { names, tracks, dup, explicit, noYear: out.filter(t => t && !t.year).length };
+}
+
+function skippedText(r) {
+  const parts = [r.explicit && `${r.explicit} explicit with no clean version`, r.dup && `${r.dup} listed twice`, r.noYear && `${r.noYear} with no year`].filter(Boolean);
+  return parts.length ? ` (skipped ${parts.join(', ')})` : '';
 }
 
 /* ---------------- wire up ---------------- */
@@ -742,10 +787,11 @@ function bind() {
     try {
       const r = await importTracks([url], 'Playlist');
       const p = { id: 'pl' + Date.now(), name: $('pl-name').value.trim() || r.names[0], urls: [url], tracks: r.tracks };
-      sources.playlists.push(p); saveSources();
+      sources.playlists.push(p);
+      if (!(await saveSources())) { sources.playlists.pop(); throw new Error('Couldn\u2019t save this playlist on this phone. Try again, or remove a big playlist first.'); }
       if (S.enabledPlaylists) { S.enabledPlaylists.push(p.id); saveSettings(); }
       $('pl-url').value = ''; $('pl-name').value = '';
-      toast(`Added ${r.tracks.length} songs${r.skipped ? ` (${r.skipped} skipped: explicit, duplicate or not found)` : ''}`, 4000);
+      toast(`Added ${r.tracks.length} songs` + skippedText(r), 5000);
     } catch (e) { toast(e.message || String(e), 4000); }
     btn.disabled = false; renderSources();
   };
@@ -757,9 +803,11 @@ function bind() {
     try {
       const r = await importTracks(urls, name);
       const p = { id: 'pk' + Date.now(), name, urls, tracks: r.tracks };
-      sources.packs.push(p); S.enabledPacks.push(p.id); saveSources(); saveSettings();
+      sources.packs.push(p);
+      if (!(await saveSources())) { sources.packs.pop(); throw new Error('Couldn\u2019t save this pack on this phone. Try again, or remove a big pack first.'); }
+      S.enabledPacks.push(p.id); saveSettings();
       $('pack-urls').value = ''; $('pack-name').value = '';
-      toast(`${name}: ${r.tracks.length} songs added`, 4000);
+      toast(`${name}: ${r.tracks.length} songs added` + skippedText(r), 5000);
     } catch (e) { toast(e.message || String(e), 4000); }
     btn.disabled = false; renderSources();
   };
@@ -804,6 +852,7 @@ function bind() {
 (async function main() {
   bind();
   try { await loadData(); } catch (e) { $('home-status').textContent = 'Could not load card data (' + e.message + '). Make sure cards.json is uploaded next to index.html.'; $('home-status').style.color = '#ff7aa3'; return; }
+  if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => { }); // ask iOS not to clear saved data
   const tok = LS.get('token', '');
   if (tok) { try { await Apple.init(tok); } catch (e) { diag.dataError = (diag.dataError ? diag.dataError + '; ' : '') + 'Apple Music: ' + (e.message || e); } }
   renderHome();
